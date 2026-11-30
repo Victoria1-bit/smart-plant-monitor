@@ -1,0 +1,25 @@
+# systemd service that keeps the FastAPI app running.
+# Copy to /etc/systemd/system/smart-plant.service
+
+[Unit]
+Description=Smart Plant Monitor (FastAPI)
+After=network.target mysql.service mosquitto.service
+
+[Service]
+# Runs as its own user, not root
+User=plantapp
+Group=plantapp
+WorkingDirectory=/opt/smart-plant-monitor
+EnvironmentFile=/opt/smart-plant-monitor/.env
+# Only listens on localhost; Nginx is the only public web server
+ExecStart=/opt/smart-plant-monitor/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+
+# Extra hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
