@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t"><title id="t">A thirsty, drooping plant</title>
+<ellipse cx="100" cy="186" rx="62" ry="8" fill="#eadbcb"/>
+<path d="M100 120 C100 98 104 82 116 70" stroke="#8a7a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M104 96 C82 100 64 112 56 132 C80 130 98 116 104 96Z" fill="#a89a4a"/>
+<path d="M112 76 C132 80 148 96 154 118 C130 112 116 98 112 76Z" fill="#b8a24e"/>
+<path d="M116 70 C124 76 128 90 124 104 C112 96 110 82 116 70Z" fill="#c4ac56"/>
+<path d="M58 118 H142 L132 180 H68 Z" fill="#b5553a"/>
+<rect x="52" y="108" width="96" height="18" rx="4" fill="#c96a4e"/>
+<path d="M80 148 l10 4 M120 148 l-10 4" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/>
+<path d="M88 166 Q100 158 112 166" stroke="#3a2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M66 124 l-6 10 M134 124 l6 10 M100 126 v8" stroke="#8c3e29" stroke-width="2"/>
+<g fill="#d64933"><circle cx="160" cy="40" r="14"/></g><text x="160" y="46" font-size="18" font-family="Arial" font-weight="700" fill="#fff" text-anchor="middle">!</text>
+</svg>

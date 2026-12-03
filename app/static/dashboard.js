@@ -32,6 +32,7 @@ function showCurrent(data) {
     soil.textContent = reading.soil;
     soil.className = "value " + reading.soil.toLowerCase();
     document.getElementById("soil-note").textContent = reading.soil === "Dry" ? "Time to water the plant." : "The soil has enough water.";
+    showPlantPicture(reading);
 
     document.getElementById("temperature").textContent = valueOrDash(reading.temperature);
     const tempStatus = document.getElementById("temperature-status");
@@ -47,6 +48,20 @@ function showCurrent(data) {
 
     document.getElementById("levels-note").textContent =
         `Comfortable range: ${data.settings.min_temperature} to ${data.settings.max_temperature} °C (change it in Settings).`;
+}
+
+// Happy plant when the soil is wet, drooping plant when it needs water
+function showPlantPicture(reading) {
+    const dry = reading.soil === "Dry";
+    const picture = document.getElementById("plant-picture");
+    picture.src = dry ? "/static/images/plant-thirsty.svg" : "/static/images/plant-happy.svg";
+    picture.alt = dry ? "A thirsty, drooping plant" : "A happy, healthy plant";
+    document.getElementById("plant-headline").textContent = dry ? "Your plant is thirsty" : "Your plant is happy";
+    let advice = dry ? "The soil is dry. Give it some water and the red light will go off." : "The soil has enough water.";
+    if (reading.temperature_status === "Too cold" || reading.temperature_status === "Too hot") {
+        advice += ` It is ${reading.temperature_status.toLowerCase()} (${reading.temperature} °C).`;
+    }
+    document.getElementById("plant-advice").textContent = advice;
 }
 
 function showRecent(readings) {

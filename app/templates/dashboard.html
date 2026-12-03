@@ -6,6 +6,14 @@
     <h1>Dashboard</h1>
     <p class="note">Last reading: <span id="last-reading">--</span>. <span id="sensor-state"></span></p>
 
+    <section class="plant-hero">
+        <img id="plant-picture" src="{{ url_for('static', path='images/plant-happy.svg') }}" alt="A happy, healthy plant">
+        <div>
+            <h2 id="plant-headline">Checking your plant…</h2>
+            <p class="note" id="plant-advice"></p>
+        </div>
+    </section>
+
     <div class="cards">
         <section class="current">
             <p class="label">Soil</p>
