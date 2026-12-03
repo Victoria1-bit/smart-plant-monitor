@@ -24,7 +24,7 @@
         </nav>
     </header>
 
-    <p class="sim-note">Simulated data. No sensor or light is connected yet.</p>
+    {% if simulate_note %}<p class="sim-note">Simulated data is switched on for development. Simulated readings are marked "(sim)".</p>{% endif %}
 
     <main id="content">
 {% block content %}{% endblock %}

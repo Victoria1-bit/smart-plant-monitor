@@ -3,41 +3,57 @@
 let chartReadings = [];
 let chartLevels = null;
 
-function drawChart() {
-    if (chartLevels) {
-        drawMoistureChart(document.getElementById("chart"), chartReadings, chartLevels.dry_threshold, chartLevels.wet_threshold);
+function drawCharts() {
+    if (!chartLevels) {
+        return;
     }
+    drawLineChart(document.getElementById("temperature-chart"), chartReadings, {
+        key: "temperature", unit: "°C", label: "Temperature", min: 0, max: 40,
+        bandLow: chartLevels.min_temperature, bandHigh: chartLevels.max_temperature,
+    });
+    drawLineChart(document.getElementById("humidity-chart"), chartReadings, {
+        key: "humidity", unit: "%", label: "Humidity", min: 0, max: 100,
+    });
 }
 
 function showCurrent(data) {
     const reading = data.reading;
-    document.getElementById("moisture").textContent = reading.moisture;
+    const sensorState = document.getElementById("sensor-state");
+    sensorState.textContent = data.sensor_connected ? "Sensor online." : "Sensor offline: no reading from the Pi in the last 3 minutes.";
+    sensorState.className = data.sensor_connected ? "ok" : "offline";
 
-    const status = document.getElementById("status");
-    status.textContent = reading.status;
-    status.className = statusClass(reading.status);
+    if (!reading) {
+        return;
+    }
+    document.getElementById("last-reading").textContent =
+        formatDateTime(reading.timestamp) + (reading.simulated ? " (simulated)" : "");
 
-    document.getElementById("last-reading").textContent = formatDateTime(reading.timestamp);
+    const soil = document.getElementById("soil");
+    soil.textContent = reading.soil;
+    soil.className = "value " + reading.soil.toLowerCase();
+    document.getElementById("soil-note").textContent = reading.soil === "Dry" ? "Time to water the plant." : "The soil has enough water.";
 
-    const lightOn = data.light === "On";
-    document.getElementById("light-text").textContent = lightOn ? "On: the soil is dry" : "Off: the soil has enough water";
-    document.getElementById("light-dot").classList.toggle("on", lightOn);
-    document.getElementById("light-note").textContent =
-        `The light comes on when moisture is below ${data.settings.dry_threshold}%.`;
+    document.getElementById("temperature").textContent = valueOrDash(reading.temperature);
+    const tempStatus = document.getElementById("temperature-status");
+    tempStatus.textContent = reading.temperature_status;
+    tempStatus.className = "status " + temperatureClass(reading.temperature_status);
 
-    const levels = data.settings;
+    document.getElementById("humidity").textContent = valueOrDash(reading.humidity);
+    document.getElementById("light").textContent = reading.light || "--";
+
+    const ledOn = reading.led === "On";
+    document.getElementById("led-text").textContent = ledOn ? "On: the soil is dry" : "Off: the soil has enough water";
+    document.getElementById("light-dot").classList.toggle("on", ledOn);
+
     document.getElementById("levels-note").textContent =
-        `Dry is below ${levels.dry_threshold}%, wet is above ${levels.wet_threshold}%.`;
+        `Comfortable range: ${data.settings.min_temperature} to ${data.settings.max_temperature} °C (change it in Settings).`;
 }
 
 function showRecent(readings) {
     const body = document.getElementById("recent-readings");
     body.innerHTML = "";
     for (const reading of readings) {
-        const row = body.insertRow();
-        addCell(row, formatDateTime(reading.timestamp));
-        addCell(row, reading.moisture + "%");
-        addCell(row, reading.status, statusClass(reading.status));
+        addReadingRow(body, reading);
     }
 }
 
@@ -53,9 +69,9 @@ async function loadDashboard() {
         showCurrent(data);
         showRecent(readings);
         if (changed) {
-            drawChart();
+            drawCharts();
         }
-        showMessage(message, "");
+        showMessage(message, data.reading ? "" : "No readings yet. Start the publisher on the Pi.");
     } catch (error) {
         showMessage(message, error.message, true);
     }
@@ -65,4 +81,4 @@ loadDashboard();
 
 // Keep the page up to date without reloading it
 setInterval(loadDashboard, 10000);
-redrawOnResize(drawChart);
+redrawOnResize(drawCharts);

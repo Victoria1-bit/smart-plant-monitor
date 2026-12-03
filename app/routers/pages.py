@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
+from app.config import settings
 from app.models import User
 from app.services.auth import current_user
 
@@ -15,7 +16,7 @@ def show_page(request: Request, user: User | None, template, active):
     # Pages with plant data are only shown to signed-in users
     if user is None:
         return RedirectResponse("/login", status_code=303)
-    return templates.TemplateResponse(request, template, {"active": active, "user": user})
+    return templates.TemplateResponse(request, template, {"active": active, "user": user, "simulate_note": settings.simulate_readings})
 
 
 @router.get("/")

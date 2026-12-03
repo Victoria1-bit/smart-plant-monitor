@@ -4,14 +4,14 @@
 
 {% block content %}
     <h1>Settings</h1>
-    <p class="note">Saved until the app restarts. These will be stored in the database later.</p>
+    <p class="note">The temperature range your plant is comfortable in. Readings outside it are marked too cold or too hot. Dry or wet soil is decided by the sensor itself (its small screw sets the level).</p>
 
     <form id="settings-form" class="form">
-        <label for="dry_threshold">Dry, and light comes on, below (%)</label>
-        <input id="dry_threshold" type="number" min="5" max="60" required>
+        <label for="min_temperature">Too cold below (°C)</label>
+        <input id="min_temperature" type="number" min="0" max="30" required>
 
-        <label for="wet_threshold">Wet above (%)</label>
-        <input id="wet_threshold" type="number" min="40" max="95" required>
+        <label for="max_temperature">Too hot above (°C)</label>
+        <input id="max_temperature" type="number" min="10" max="45" required>
 
         <button type="submit">Save settings</button>
     </form>

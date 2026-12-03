@@ -151,6 +151,35 @@ h2 {
     color: var(--blue);
 }
 
+.ok {
+    color: var(--forest);
+}
+
+.cold,
+.hot {
+    color: var(--burgundy);
+}
+
+.offline {
+    color: var(--burgundy);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.cards .current {
+    margin-top: 0;
+}
+
+@media (max-width: 760px) {
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -188,6 +217,10 @@ td {
     fill: var(--teal-soft);
 }
 
+.band-ok {
+    fill: var(--teal-soft);
+}
+
 .band-label {
     fill: var(--muted);
     font-size: 12px;
@@ -202,7 +235,7 @@ td {
     font-size: 12px;
 }
 
-.moisture-line {
+.value-line {
     fill: none;
     stroke: var(--forest);
     stroke-width: 2;

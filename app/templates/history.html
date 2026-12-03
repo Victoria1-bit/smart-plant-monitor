@@ -12,11 +12,10 @@
             <option value="168" selected>Last 7 days</option>
         </select>
 
-        <label for="status-filter">Status</label>
-        <select id="status-filter">
+        <label for="soil-filter">Soil</label>
+        <select id="soil-filter">
             <option value="">All</option>
             <option>Dry</option>
-            <option>Normal</option>
             <option>Wet</option>
         </select>
     </div>
@@ -26,7 +25,13 @@
     <p id="summary"></p>
 
     <section class="panel">
-        <div class="chart" id="chart"></div>
+        <h2>Temperature</h2>
+        <div class="chart" id="temperature-chart"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Humidity</h2>
+        <div class="chart" id="humidity-chart"></div>
     </section>
 
     <section class="panel">
@@ -35,7 +40,7 @@
     <div class="table-scroll">
         <table>
             <thead>
-                <tr><th>Time</th><th>Moisture</th><th>Status</th></tr>
+                <tr><th>Time</th><th>Soil</th><th>Temperature</th><th>Humidity</th><th>Light</th></tr>
             </thead>
             <tbody id="history-table"></tbody>
         </table>
