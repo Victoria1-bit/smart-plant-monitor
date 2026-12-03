@@ -74,12 +74,13 @@ Text version:
    `plant/pi-01/readings` over MQTT with TLS on port 8883:
 
    ```json
-   {"device": "pi-01", "soil": "dry", "temperature": 21.4,
-    "humidity": 55.0, "light": "light", "time": "2026-12-02T14:05:00Z"}
+   {"device": "pi-01", "soil": "dry", "temperature": 21.4, "humidity": 55.0,
+    "light": "light", "led": "on", "time": "2026-12-02T14:05:00+00:00"}
    ```
 
-4. **Broker → app.** The FastAPI app is subscribed to `plant/+/readings`.
-   It checks the message (right fields, sensible values) and saves it.
+4. **Broker → app.** The FastAPI app is subscribed to `plant/+/readings`
+   (`app/services/mqtt_listener.py`). It checks the message (right topic,
+   right fields only, sensible values, device matches the topic) and saves it.
 5. **App → database.** The reading is stored in the `reading` table.
 6. **Database → browser.** When the owner signs in, the dashboard shows the
    latest reading and the history page shows earlier ones.
@@ -111,7 +112,8 @@ Full details: [security.md](security.md).
 
 | Part | Status |
 |---|---|
-| FastAPI app, database, sign in | Working locally (SQLite) with simulated readings |
+| FastAPI app, database, sign in | Working locally (SQLite); simulation can be switched off |
+| MQTT: publisher on the Pi, listener in the app | Written and tested end to end with a local broker and fake sensors |
 | Fritzing sketch | Done: [docs/fritzing](fritzing/) |
-| Hardware and `publisher.py` | To be built and tested on the Pi |
+| Hardware | To be built and tested on the Pi (`python -m hardware.publisher --once`) |
 | AWS, domain, HTTPS, Mosquitto, MySQL | Config files ready in [deploy/](../deploy/); steps in [deployment.md](deployment.md) |

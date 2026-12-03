@@ -35,7 +35,7 @@ topic, and it can be changed on the broker in a minute.
 | Passwords stored hashed in Mosquitto's password file (`mosquitto_passwd`) | created on the server, never committed |
 | Access-control list: the Pi may **only publish** to `plant/pi-01/readings`; the app may **only read** `plant/+/readings` | [deploy/mosquitto/acl](../deploy/mosquitto/acl) |
 | The Pi checks the broker's Let's Encrypt certificate, so it cannot be tricked into sending readings to a fake server | `publisher.py` uses `tls_set()` with the system CA store |
-| The app checks every message before saving it (expected fields, values in range) | readings service |
+| The app checks every message before saving it (topic, expected fields only, values in range, device matches the topic, size limit) | `app/services/mqtt_listener.py`; tests in `tests/test_mqtt.py` |
 
 ## 4. Access to the database
 
