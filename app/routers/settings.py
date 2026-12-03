@@ -14,23 +14,26 @@ router = APIRouter(
 
 
 class Levels(BaseModel):
-    dry_threshold: int = Field(ge=5, le=60)
-    wet_threshold: int = Field(ge=40, le=95)
+    min_temperature: int = Field(ge=0, le=30)
+    max_temperature: int = Field(ge=10, le=45)
+
+
+def as_dict(levels):
+    return {"min_temperature": levels.min_temperature, "max_temperature": levels.max_temperature}
 
 
 @router.get("")
 def read_settings(db: Session = Depends(get_db)):
-    levels = get_levels(db)
-    return {"dry_threshold": levels.dry_threshold, "wet_threshold": levels.wet_threshold}
+    return as_dict(get_levels(db))
 
 
 @router.put("")
 def update_settings(new_levels: Levels, db: Session = Depends(get_db)):
-    if new_levels.dry_threshold >= new_levels.wet_threshold:
-        raise HTTPException(400, "The dry level must be lower than the wet level.")
+    if new_levels.min_temperature >= new_levels.max_temperature:
+        raise HTTPException(400, "The lowest temperature must be below the highest.")
 
     levels = get_levels(db)
-    levels.dry_threshold = new_levels.dry_threshold
-    levels.wet_threshold = new_levels.wet_threshold
+    levels.min_temperature = new_levels.min_temperature
+    levels.max_temperature = new_levels.max_temperature
     db.commit()
-    return {"dry_threshold": levels.dry_threshold, "wet_threshold": levels.wet_threshold}
+    return as_dict(levels)

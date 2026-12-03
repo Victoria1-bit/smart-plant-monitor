@@ -16,8 +16,13 @@ CREATE TABLE IF NOT EXISTS `user` (
 
 CREATE TABLE IF NOT EXISTS `reading` (
     `readingID` INT NOT NULL AUTO_INCREMENT,
-    `moisture` INT NOT NULL,
-    `simulated` BOOLEAN NOT NULL DEFAULT TRUE,
+    `deviceID` VARCHAR(32) NOT NULL,
+    `soilDry` BOOLEAN NOT NULL,
+    `temperature` FLOAT NULL,
+    `humidity` FLOAT NULL,
+    `light` BOOLEAN NULL,
+    `ledOn` BOOLEAN NOT NULL DEFAULT FALSE,
+    `simulated` BOOLEAN NOT NULL DEFAULT FALSE,
     `recordedAt` DATETIME NOT NULL,
     PRIMARY KEY (`readingID`),
     INDEX `ix_reading_recordedAt` (`recordedAt`)
@@ -25,10 +30,10 @@ CREATE TABLE IF NOT EXISTS `reading` (
 
 CREATE TABLE IF NOT EXISTS `setting` (
     `settingID` INT NOT NULL,
-    `dryThreshold` INT NOT NULL DEFAULT 30,
-    `wetThreshold` INT NOT NULL DEFAULT 70,
+    `minTemperature` INT NOT NULL DEFAULT 15,
+    `maxTemperature` INT NOT NULL DEFAULT 28,
     PRIMARY KEY (`settingID`)
 ) ENGINE=InnoDB;
 
 -- The one settings row
-INSERT IGNORE INTO `setting` (`settingID`, `dryThreshold`, `wetThreshold`) VALUES (1, 30, 70);
+INSERT IGNORE INTO `setting` (`settingID`, `minTemperature`, `maxTemperature`) VALUES (1, 15, 28);

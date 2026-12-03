@@ -5,9 +5,9 @@ from app.database import Base
 
 
 class Setting(Base):
-    # One row only (settingID 1) holding the moisture levels
+    # One row only (settingID 1): the temperature range the plant likes
     __tablename__ = "setting"
 
     setting_id: Mapped[int] = mapped_column("settingID", Integer, primary_key=True)
-    dry_threshold: Mapped[int] = mapped_column("dryThreshold", Integer, nullable=False, default=30)
-    wet_threshold: Mapped[int] = mapped_column("wetThreshold", Integer, nullable=False, default=70)
+    min_temperature: Mapped[int] = mapped_column("minTemperature", Integer, nullable=False, default=15)
+    max_temperature: Mapped[int] = mapped_column("maxTemperature", Integer, nullable=False, default=28)
