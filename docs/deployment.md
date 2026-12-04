@@ -94,7 +94,7 @@ sudo adduser --system --group --home /opt/smart-plant-monitor plantapp
 sudo git clone https://github.com/Victoria1-bit/smart-plant-monitor.git /opt/smart-plant-monitor
 cd /opt/smart-plant-monitor
 sudo python3 -m venv .venv
-sudo .venv/bin/pip install -r requirements.txt
+sudo .venv/bin/pip install -r requirements.txt -c constraints.txt
 sudo cp .env.example .env
 sudo nano .env
 ```
