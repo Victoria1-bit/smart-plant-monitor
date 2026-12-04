@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.database import get_db
 from app.services import readings as reading_service
 from app.services.auth import require_user
@@ -14,15 +15,17 @@ router = APIRouter(
 
 @router.get("/reading")
 def get_reading(db: Session = Depends(get_db)):
-    # Take a new (simulated) reading, save it and return it
+    # The newest reading (a new simulated one only if simulation is on)
     levels = reading_service.get_levels(db)
-    reading = reading_service.take_simulated_reading(db)
-    return reading_service.reading_to_dict(reading, levels)
+    reading = reading_service.latest_reading(db, simulate=settings.simulate_readings)
+    return None if reading is None else reading_service.reading_to_dict(reading, levels)
 
 
 @router.get("/readings")
 def get_readings(hours: int | None = None, limit: int = 10, db: Session = Depends(get_db)):
-    # Return readings from the last few hours, or just the latest few
+    # Readings from the last few hours, or just the latest few
+    hours = None if hours is None else max(1, min(hours, 24 * 31))
+    limit = max(1, min(limit, 500))
     levels = reading_service.get_levels(db)
     if hours is None:
         found = reading_service.recent_readings(db, limit)
@@ -34,15 +37,9 @@ def get_readings(hours: int | None = None, limit: int = 10, db: Session = Depend
 @router.get("/status")
 def get_status_summary(db: Session = Depends(get_db)):
     levels = reading_service.get_levels(db)
-    reading = reading_service.latest_reading(db)
-
-    # The light comes on when the soil is dry. SIMULATED: the page shows
-    # what the light should be doing, as no real light is connected yet.
-    light = "On" if reading.moisture < levels.dry_threshold else "Off"
-
+    reading = reading_service.latest_reading(db, simulate=settings.simulate_readings)
     return {
-        "reading": reading_service.reading_to_dict(reading, levels),
-        "light": light,
-        "sensor_connected": False,
-        "settings": {"dry_threshold": levels.dry_threshold, "wet_threshold": levels.wet_threshold},
+        "reading": None if reading is None else reading_service.reading_to_dict(reading, levels),
+        "sensor_connected": reading_service.sensor_connected(db),
+        "settings": {"min_temperature": levels.min_temperature, "max_temperature": levels.max_temperature},
     }

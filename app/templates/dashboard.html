@@ -4,39 +4,66 @@
 
 {% block content %}
     <h1>Dashboard</h1>
+    <p class="note">Last reading: <span id="last-reading">--</span>. <span id="sensor-state"></span></p>
 
-    <div class="dashboard-top">
+    <section class="plant-hero">
+        <img id="plant-picture" src="{{ url_for('static', path='images/plant-happy.svg') }}" alt="A happy, healthy plant">
+        <div>
+            <h2 id="plant-headline">Checking your plant…</h2>
+            <p class="note" id="plant-advice"></p>
+        </div>
+    </section>
+
+    <div class="cards">
         <section class="current">
-            <p class="label">Soil moisture</p>
-            <p class="value"><span id="moisture">--</span>%</p>
-            <p class="status" id="status">Loading</p>
-            <p class="note">Last reading: <span id="last-reading">--</span></p>
+            <p class="label">Soil</p>
+            <p class="value" id="soil">--</p>
+            <p class="note" id="soil-note"></p>
         </section>
-
-
-        <section class="panel">
-            <h2>Low moisture light</h2>
-            <p class="light-state"><span class="light-dot" id="light-dot" aria-hidden="true"></span><strong id="light-text">--</strong></p>
-            <p class="note" id="light-note"></p>
+        <section class="current">
+            <p class="label">Temperature</p>
+            <p class="value"><span id="temperature">--</span>&nbsp;°C</p>
+            <p class="status" id="temperature-status"></p>
+        </section>
+        <section class="current">
+            <p class="label">Humidity</p>
+            <p class="value"><span id="humidity">--</span>&nbsp;%</p>
+        </section>
+        <section class="current">
+            <p class="label">Light</p>
+            <p class="value" id="light">--</p>
         </section>
     </div>
+
+    <section class="panel">
+        <h2>Dry soil warning light</h2>
+        <p class="light-state"><span class="light-dot" id="light-dot" aria-hidden="true"></span><strong id="led-text">--</strong></p>
+        <p class="note">The red light next to the plant comes on when the soil is dry, even if the internet is down.</p>
+    </section>
 
     <p class="message" id="page-message" role="status"></p>
 
     <section class="panel">
-        <h2>Soil moisture, last 24 hours</h2>
-        <div class="chart" id="chart"></div>
+        <h2>Temperature, last 24 hours</h2>
+        <div class="chart" id="temperature-chart"></div>
         <p class="note" id="levels-note"></p>
     </section>
 
     <section class="panel">
+        <h2>Humidity, last 24 hours</h2>
+        <div class="chart" id="humidity-chart"></div>
+    </section>
+
+    <section class="panel">
         <h2>Recent readings</h2>
+        <div class="table-scroll">
         <table>
             <thead>
-                <tr><th>Time</th><th>Moisture</th><th>Status</th></tr>
+                <tr><th>Time</th><th>Soil</th><th>Temperature</th><th>Humidity</th><th>Light</th></tr>
             </thead>
             <tbody id="recent-readings"></tbody>
         </table>
+        </div>
     </section>
 {% endblock %}
 

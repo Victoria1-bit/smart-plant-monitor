@@ -55,8 +55,22 @@ function addCell(row, text, className) {
     }
 }
 
-function statusClass(status) {
-    return "status " + status.toLowerCase();
+function valueOrDash(value) {
+    return value === null || value === undefined ? "--" : value;
+}
+
+function temperatureClass(status) {
+    return { "OK": "ok", "Too cold": "cold", "Too hot": "hot" }[status] || "";
+}
+
+// One table row: time, soil, temperature, humidity, light
+function addReadingRow(body, reading) {
+    const row = body.insertRow();
+    addCell(row, formatDateTime(reading.timestamp) + (reading.simulated ? " (sim)" : ""));
+    addCell(row, reading.soil, "status " + reading.soil.toLowerCase());
+    addCell(row, reading.temperature === null ? "--" : `${reading.temperature} °C`, "status " + temperatureClass(reading.temperature_status));
+    addCell(row, reading.humidity === null ? "--" : `${reading.humidity} %`);
+    addCell(row, reading.light || "--");
 }
 
 // The "Sign out" link is only on the page when someone is signed in

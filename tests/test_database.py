@@ -4,12 +4,14 @@ def test_empty_database_gets_a_week_of_simulated_readings(signed_in):
     assert all(r["simulated"] for r in readings)
 
 
-def test_new_reading_is_saved(signed_in):
-    before = len(signed_in.get("/api/readings?hours=200").json())
+def test_reading_has_every_sensor(signed_in):
     reading = signed_in.get("/api/reading").json()
-    after = signed_in.get("/api/readings?hours=200").json()
-    assert len(after) == before + 1
-    assert after[0]["timestamp"] == reading["timestamp"]
+    assert reading["soil"] in ("Dry", "Wet")
+    assert reading["light"] in ("Light", "Dark")
+    assert isinstance(reading["temperature"], float)
+    assert isinstance(reading["humidity"], float)
+    # The LED follows the soil
+    assert reading["led"] == ("On" if reading["soil"] == "Dry" else "Off")
 
 
 def test_readings_are_newest_first(signed_in):
@@ -18,26 +20,33 @@ def test_readings_are_newest_first(signed_in):
     assert times == sorted(times, reverse=True)
 
 
-def test_settings_start_at_30_and_70(signed_in):
-    assert signed_in.get("/api/settings").json() == {"dry_threshold": 30, "wet_threshold": 70}
+def test_settings_start_at_15_and_28(signed_in):
+    assert signed_in.get("/api/settings").json() == {"min_temperature": 15, "max_temperature": 28}
 
 
 def test_settings_are_saved(signed_in):
-    response = signed_in.put("/api/settings", json={"dry_threshold": 20, "wet_threshold": 80})
+    response = signed_in.put("/api/settings", json={"min_temperature": 12, "max_temperature": 25})
     assert response.status_code == 200
-    assert signed_in.get("/api/settings").json() == {"dry_threshold": 20, "wet_threshold": 80}
+    assert signed_in.get("/api/settings").json() == {"min_temperature": 12, "max_temperature": 25}
 
 
-def test_dry_level_must_be_below_wet_level(signed_in):
-    response = signed_in.put("/api/settings", json={"dry_threshold": 60, "wet_threshold": 40})
+def test_lowest_temperature_must_be_below_highest(signed_in):
+    response = signed_in.put("/api/settings", json={"min_temperature": 25, "max_temperature": 20})
     assert response.status_code == 400
 
 
-def test_status_follows_the_saved_levels(signed_in):
-    moisture = signed_in.get("/api/status").json()["reading"]["moisture"]
-    # Put the dry level above the reading: it must now count as dry and the light is on
-    signed_in.put("/api/settings", json={"dry_threshold": 60, "wet_threshold": 95})
-    status = signed_in.get("/api/status").json()
-    if moisture < 60:
-        assert status["reading"]["status"] == "Dry"
-        assert status["light"] == "On"
+def test_out_of_range_settings_are_refused(signed_in):
+    response = signed_in.put("/api/settings", json={"min_temperature": -50, "max_temperature": 200})
+    assert response.status_code == 422
+
+
+def test_temperature_status_follows_the_saved_range(signed_in):
+    temperature = signed_in.get("/api/status").json()["reading"]["temperature"]
+    # Put the range above the reading: it must now count as too cold
+    signed_in.put("/api/settings", json={"min_temperature": 30, "max_temperature": 45})
+    if temperature < 30:
+        assert signed_in.get("/api/status").json()["reading"]["temperature_status"] == "Too cold"
+
+
+def test_sensor_shows_offline_with_only_simulated_readings(signed_in):
+    assert signed_in.get("/api/status").json()["sensor_connected"] is False

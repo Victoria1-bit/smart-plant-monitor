@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t"><title id="t">A potted plant next to a small sensor board</title>
+<circle cx="100" cy="100" r="92" fill="#f6e3db"/>
+<path d="M90 118 C90 92 90 70 90 46" stroke="#5a7d1e" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M90 92 C62 90 44 70 42 44 C70 46 88 64 90 92Z" fill="#6b8e23"/>
+<path d="M90 80 C118 78 138 56 140 30 C110 34 92 54 90 80Z" fill="#7fa832"/>
+<path d="M90 58 C80 46 78 30 86 16 C98 28 100 44 90 58Z" fill="#8bb83b"/>
+<path d="M52 116 H128 L120 172 H60 Z" fill="#b5553a"/>
+<rect x="46" y="106" width="88" height="16" rx="4" fill="#c96a4e"/>
+<rect x="138" y="128" width="40" height="30" rx="4" fill="#2f6f8f"/>
+<rect x="144" y="134" width="12" height="10" fill="#e2eef3"/><circle cx="168" cy="140" r="3" fill="#d64933"/>
+<path d="M150 128 v-14 M160 128 v-10 M170 128 v-14" stroke="#3a2a20" stroke-width="2"/>
+<path d="M146 108 q10 -10 20 0" stroke="#2f6f8f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M140 100 q16 -16 32 0" stroke="#2f6f8f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>

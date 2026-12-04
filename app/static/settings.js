@@ -1,6 +1,6 @@
-// Loads and saves the moisture levels.
+// Loads and saves the comfortable temperature range.
 
-const NUMBER_FIELDS = ["dry_threshold", "wet_threshold"];
+const NUMBER_FIELDS = ["min_temperature", "max_temperature"];
 const form = document.getElementById("settings-form");
 const message = document.getElementById("settings-message");
 
@@ -23,8 +23,8 @@ form.addEventListener("submit", async (event) => {
         values[field] = Number(document.getElementById(field).value);
     }
 
-    if (values.dry_threshold >= values.wet_threshold) {
-        showMessage(message, "The dry level must be lower than the wet level.", true);
+    if (values.min_temperature >= values.max_temperature) {
+        showMessage(message, "The lowest temperature must be below the highest.", true);
         return;
     }
 

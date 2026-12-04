@@ -1,0 +1,10 @@
+# Mosquitto access-control list for the Smart Plant Monitor.
+# Copy to /etc/mosquitto/acl
+
+# The Raspberry Pi may only publish its own readings
+user pi-01
+topic write plant/pi-01/readings
+
+# The FastAPI app may only read readings
+user plant-server
+topic read plant/+/readings

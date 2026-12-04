@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t"><title id="t">A happy, healthy plant</title>
+<ellipse cx="100" cy="186" rx="62" ry="8" fill="#eadbcb"/>
+<path d="M100 120 C100 95 100 75 100 52" stroke="#5a7d1e" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M100 92 C72 90 52 70 50 44 C78 46 98 64 100 92Z" fill="#6b8e23"/>
+<path d="M100 82 C128 80 150 58 152 30 C122 34 102 54 100 82Z" fill="#7fa832"/>
+<path d="M100 60 C88 48 86 30 96 14 C108 28 110 46 100 60Z" fill="#8bb83b"/>
+<path d="M100 92 C80 82 66 66 60 52" stroke="#4e6b1a" stroke-width="2" fill="none"/>
+<path d="M100 82 C120 72 136 56 144 40" stroke="#5a7d1e" stroke-width="2" fill="none"/>
+<path d="M58 118 H142 L132 180 H68 Z" fill="#b5553a"/>
+<rect x="52" y="108" width="96" height="18" rx="4" fill="#c96a4e"/>
+<circle cx="86" cy="150" r="3.5" fill="#3a2a20"/><circle cx="114" cy="150" r="3.5" fill="#3a2a20"/>
+<path d="M88 160 Q100 170 112 160" stroke="#3a2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M150 70 q4 -8 8 0 q-4 6 -8 0z" fill="#2f6f8f"/><path d="M160 92 q3 -6 6 0 q-3 5 -6 0z" fill="#2f6f8f"/>
+</svg>

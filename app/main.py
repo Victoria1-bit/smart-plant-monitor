@@ -10,18 +10,25 @@ from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.routers import auth, pages, readings
 from app.routers import settings as settings_router
+from app.services import mqtt_listener
 from app.services.readings import add_simulated_history, get_levels
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # When the app starts: make any missing tables, the settings row
-    # and, on an empty database, a week of simulated readings
+    # When the app starts: make any missing tables and the settings row.
+    # Simulated history is only added when simulation is switched on.
     Base.metadata.create_all(engine)
     with SessionLocal() as db:
         get_levels(db)
-        add_simulated_history(db)
+        if settings.simulate_readings:
+            add_simulated_history(db)
+
+    # Listen for readings from the Pi
+    listener = mqtt_listener.start(settings) if settings.mqtt_enabled else None
     yield
+    if listener is not None:
+        mqtt_listener.stop(listener)
 
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
