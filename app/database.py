@@ -28,8 +28,5 @@ class Base(DeclarativeBase):
 
 def get_db():
     # One database session per request, always closed afterwards
-    db = SessionLocal()
-    try:
+    with SessionLocal() as db:
         yield db
-    finally:
-        db.close()

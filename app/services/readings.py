@@ -14,7 +14,8 @@ SENSOR_TIMEOUT = 3 * 60        # no real reading for 3 minutes = sensor offline
 
 def get_levels(db: Session):
     # The temperature range is kept in one row. Make it the first time.
-    levels = db.get(Setting, 1)
+    result = db.execute(select(Setting).where(Setting.setting_id == 1))
+    levels = result.scalars().first()
     if levels is None:
         levels = Setting(setting_id=1, min_temperature=15, max_temperature=28)
         db.add(levels)
@@ -70,7 +71,8 @@ def newest_reading(db: Session, real_only=False):
     query = select(Reading)
     if real_only:
         query = query.where(Reading.simulated.is_(False))
-    return db.scalars(query.order_by(Reading.recorded_at.desc()).limit(1)).first()
+    result = db.execute(query.order_by(Reading.recorded_at.desc()).limit(1))
+    return result.scalars().first()
 
 
 def sensor_connected(db: Session):
@@ -80,14 +82,16 @@ def sensor_connected(db: Session):
 
 
 def recent_readings(db: Session, limit=10):
-    return db.scalars(select(Reading).order_by(Reading.recorded_at.desc()).limit(limit)).all()
+    result = db.execute(select(Reading).order_by(Reading.recorded_at.desc()).limit(limit))
+    return result.scalars().all()
 
 
 def readings_since(db: Session, hours):
     cutoff = datetime.now() - timedelta(hours=hours)
-    return db.scalars(
+    result = db.execute(
         select(Reading).where(Reading.recorded_at >= cutoff).order_by(Reading.recorded_at.desc())
-    ).all()
+    )
+    return result.scalars().all()
 
 
 # SIMULATED readings, only used while working on the app without the Pi
