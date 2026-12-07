@@ -10,28 +10,16 @@ import re
 import ssl
 
 import paho.mqtt.client as mqtt
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import ValidationError
 
 from app.database import SessionLocal
+from app.schemas import ReadingMessage
 from app.services.readings import save_reading
 
 logger = logging.getLogger(__name__)
 
 TOPIC_PATTERN = re.compile(r"^plant/([A-Za-z0-9_-]{1,32})/readings$")
 MAX_MESSAGE_BYTES = 1024
-
-
-class ReadingMessage(BaseModel):
-    # Extra fields are refused, so nothing unexpected is saved
-    model_config = ConfigDict(extra="forbid")
-
-    device: str = Field(pattern=r"^[A-Za-z0-9_-]{1,32}$")
-    soil: str = Field(pattern=r"^(dry|wet)$")
-    temperature: float | None = Field(default=None, ge=-20, le=60)
-    humidity: float | None = Field(default=None, ge=0, le=100)
-    light: str | None = Field(default=None, pattern=r"^(light|dark)$")
-    led: str | None = Field(default=None, pattern=r"^(on|off)$")
-    time: str | None = Field(default=None, max_length=40)
 
 
 def parse_message(topic, payload: bytes):
