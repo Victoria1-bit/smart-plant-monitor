@@ -5,7 +5,7 @@ is dry or wet, the air temperature and humidity, and whether the plant
 has light. It shows them on a web page and turns on a red light when the
 soil is dry.
 
-Repository: _link to be added_
+Repository: https://github.com/Victoria1-bit/smart-plant-monitor
 
 ## Concept
 
